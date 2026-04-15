@@ -1,3 +1,3 @@
 const mongoose = require("mongoose")
 
-mongoose.connect("mongodb://localhost:27017/new-proj")
+mongoose.connect("mongodb://localhost:27017/new-task")

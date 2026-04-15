@@ -1,6 +1,3 @@
-// after u npm init -y
-// npm i mongodb  express  mongoose
-
 const express = require("express")
 const app = express()
 

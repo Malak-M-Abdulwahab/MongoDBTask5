@@ -2,28 +2,10 @@ const mongoose = require("mongoose")
 const validator = require("validator")
 
 const User = mongoose.model("User", {
-    username: {
+    name: {
         type: String,
         required: true,
         trim: true
-    },
-    password: {
-        type: String,
-        required: true,
-        trim: true,
-        minlength: 8
-    },
-    email: {
-        type: String,
-        required: true,
-        trim: true,
-        lowercase: true,
-        unique: true,
-        validate(val){
-            if(!validator.isEmail(val)){
-                throw new Error ("Please Enter The Correct Email.")
-            }
-        }
     },
     age: {
         type: Number,

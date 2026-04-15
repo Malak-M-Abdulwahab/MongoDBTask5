@@ -15,6 +15,22 @@ router.post('/users', async (req, res) => {
     }
 })
 
+router.post('/fiveUsers', async (req, res) => {
+    try{
+        const users = []
+        for(var i = 0; i < 5; i++){
+            users[i] = new User(req.body[i])
+        }
+        await users.forEach(element => {
+            element.save()
+        });
+        res.status(201).send(users)
+    }
+    catch (e){
+        res.status(400).send(e)
+    }
+})
+
 router.get('/users', async (req, res) => {
     User.find({}).then((users) => {
         res.status(200).send(users)
@@ -23,12 +39,13 @@ router.get('/users', async (req, res) => {
     }) 
 })
 
-router.get('/users/:email', async (req, res) => {
-    User.find({email: req.params.email}).then((users) => {
-        if(users.length === 0){
+router.get('/users/:id', async (req, res) => {
+    const _id = req.params.id
+    User.findById({id: _id}).then((user) => {
+        if(!user){
             return res.status(404).send("Unable To Find User.")
         }
-        res.status(200).send(users)
+        res.status(200).send(user)
     }).catch((e) => {
         res.status(500).send(e)
     }) 
@@ -57,7 +74,7 @@ router.delete('/users/:id', async (req, res) => {
         if(!user){
             res.status(404).send("User Not Found.")
         }
-        res.status(200).send(user)
+        res.status(200).send("User Is Deleted Successfully.")
     }catch(e){
         res.status(500).send(e)
     }
